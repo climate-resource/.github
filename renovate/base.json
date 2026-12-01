@@ -10,6 +10,14 @@
   "labels": [
     "dependencies"
   ],
+  "hostRules": [
+    {
+      "description": "GitHub Packages only accepts a classic personal access token, so Renovate cannot reuse its app token",
+      "matchHost": "npm.pkg.github.com",
+      "hostType": "npm",
+      "token": "{{ secrets.GH_PACKAGES_TOKEN }}"
+    }
+  ],
   "pre-commit": {
     "enabled": true
   },
